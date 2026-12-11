@@ -6,6 +6,8 @@ To read the full directions, please go to the [practicum instructions](https://a
 
 **Put your HubSpot developer test account custom objects URL link here:** https://app.hubspot.com/contacts/52444726/objects/2-74663951/views/all/list
 
+**AI assistance disclosure:** This project was implemented with assistance from Claude (Anthropic) and ChatGPT (OpenAI), which were used for guidance, pair programming, code review and testing of the implementation. All changes were reviewed, tested and committed by me, and the development history in this repository reflects that process.
+
 ___
 ## Tips:
 - Commit to your repository often. Even if you make small tweaks to your code, it’s best to be committing to your repository frequently.
