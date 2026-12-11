@@ -71,9 +71,11 @@ app.get('/update-cobj', (req, res) => {
 // * Code for Route 3 goes here
 
 app.post('/update-cobj', async (req, res) => {
-    const name = String(req.body?.name || '').trim();
-    const status = String(req.body?.status || '').trim();
-    const description = String(req.body?.description || '').trim();
+    // Accept only string values; anything else (arrays, objects, missing) becomes empty.
+    const cleanField = (value) => (typeof value === 'string' ? value.trim() : '');
+    const name = cleanField(req.body?.name);
+    const status = cleanField(req.body?.status);
+    const description = cleanField(req.body?.description);
 
     if (!name || !status || !description) {
         return res.status(400).send(
