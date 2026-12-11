@@ -4,7 +4,9 @@ This repository is for the Integrating With HubSpot I: Foundations course. This 
 
 To read the full directions, please go to the [practicum instructions](https://app.hubspot.com/academy/l/tracks/1092124/1093824/5493?language=en).
 
-**Put your HubSpot developer test account custom objects URL link here:** https://app.hubspot.com/contacts/l/objects/${custom-obj-number}/views/all/list
+**Put your HubSpot developer test account custom objects URL link here:** https://app.hubspot.com/contacts/52444726/objects/2-74663951/views/all/list
+
+**AI assistance disclosure:** This project was implemented with assistance from Claude (Anthropic) and ChatGPT (OpenAI), which were used for guidance, pair programming, code review and testing of the implementation. All changes were reviewed, tested and committed by me, and the development history in this repository reflects that process.
 
 ___
 ## Tips:
