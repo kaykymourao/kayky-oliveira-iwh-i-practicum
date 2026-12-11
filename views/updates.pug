@@ -1,0 +1,25 @@
+doctype html
+html(lang="en")
+    head
+        title= title
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet" href="/css/style.css")
+    body
+        h1 Update Custom Object Form
+
+        .form-wrapper
+            form(action="/update-cobj" method="POST")
+                label(for="name") Name
+                input#name(type="text" name="name" required)
+
+                label(for="status") Status
+                input#status(type="text" name="status" required)
+
+                label(for="description") Description
+                textarea#description(name="description" rows="4" required)
+
+                input(type="submit" value="Create record")
+
+            br
+            a(href="/") Return to the homepage
