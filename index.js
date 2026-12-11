@@ -70,6 +70,37 @@ app.get('/update-cobj', (req, res) => {
 
 // * Code for Route 3 goes here
 
+app.post('/update-cobj', async (req, res) => {
+    const name = String(req.body?.name || '').trim();
+    const status = String(req.body?.status || '').trim();
+    const description = String(req.body?.description || '').trim();
+
+    if (!name || !status || !description) {
+        return res.status(400).send(
+            'Name, status and description are required.'
+        );
+    }
+
+    try {
+        await axios.post(
+            CUSTOM_OBJECT_URL,
+            {
+                properties: {
+                    name,
+                    status,
+                    description
+                }
+            },
+            { headers }
+        );
+
+        res.redirect('/');
+    } catch (error) {
+        logApiError('Error creating custom object record', error);
+        res.status(500).send('Unable to create the record in HubSpot.');
+    }
+});
+
 /** 
 * * This is sample code to give you a reference for how you should structure your calls. 
 
