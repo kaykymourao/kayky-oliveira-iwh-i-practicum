@@ -24,9 +24,37 @@ const headers = {
     'Content-Type': 'application/json'
 };
 
+const logApiError = (context, error) => {
+    console.error(
+        `${context}:`,
+        error.response?.status || '',
+        error.response?.data?.message || error.message
+    );
+};
+
 // TODO: ROUTE 1 - Create a new app.get route for the homepage to call your custom object data. Pass this data along to the front-end and create a new pug template in the views folder.
 
 // * Code for Route 1 goes here
+
+app.get('/', async (req, res) => {
+    try {
+        const resp = await axios.get(CUSTOM_OBJECT_URL, {
+            headers,
+            params: {
+                properties: 'name,status,description',
+                limit: 100
+            }
+        });
+
+        res.render('homepage', {
+            title: 'Practicum Projects | Integrating With HubSpot I Practicum',
+            data: resp.data.results
+        });
+    } catch (error) {
+        logApiError('Error fetching custom object records', error);
+        res.status(500).send('Unable to load records from HubSpot.');
+    }
+});
 
 // TODO: ROUTE 2 - Create a new app.get route for the form to create or update new custom object data. Send this data along in the next route.
 

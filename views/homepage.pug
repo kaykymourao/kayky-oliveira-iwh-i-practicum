@@ -1,0 +1,32 @@
+doctype html
+html(lang="en")
+    head
+        title= title
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet" href="/css/style.css")
+    body
+        h1 Practicum Projects
+
+        .form-wrapper(style="overflow-x: auto;")
+            p
+                a(href="/update-cobj") Add to this table
+
+            br
+
+            table(border="1" cellpadding="8" style="width: 100%; border-collapse: collapse;")
+                thead
+                    tr
+                        th Name
+                        th Status
+                        th Description
+
+                tbody
+                    each record in data
+                        tr
+                            td= record.properties.name
+                            td= record.properties.status
+                            td= record.properties.description
+                    else
+                        tr
+                            td(colspan="3") No records found.
